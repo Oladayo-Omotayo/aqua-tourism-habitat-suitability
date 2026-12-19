@@ -1,0 +1,12 @@
+criterion,published_weight_pct,normalised_weight_pct,cumulative_share_pct
+Solar radiation,20.86,20.85,20.9
+Distance to host communities,11.36,11.36,32.2
+Distance to river,11.36,11.36,43.6
+Distance to roads,11.36,11.36,54.9
+Wind speed,11.36,11.36,66.3
+Elevation,11.09,11.09,77.4
+Altitude,7.01,7.01,84.4
+Rainfall,4.03,4.03,88.4
+Soil type,3.95,3.95,92.4
+Water quality,3.85,3.85,96.2
+Land use / land cover,3.8,3.8,100.0

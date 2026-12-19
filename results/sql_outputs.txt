@@ -1,0 +1,105 @@
+== 02_criteria_ranked.sql ==
+-- Published AHP criteria ranked by weight, with cumulative share.
+SELECT
+    criterion,
+    published_weight_pct,
+    ROUND(100.0 * published_weight_pct
+          / (SELECT SUM(published_weight_pct) FROM criteria), 2)
+        AS normalised_weight_pct,
+    ROUND(SUM(published_weight_pct) OVER (
+              ORDER BY published_weight_pct DESC, criterion)
+          / (SELECT SUM(published_weight_pct) FROM criteria) * 100, 1)
+        AS cumulative_share_pct
+FROM criteria
+ORDER BY published_weight_pct DESC, criterion;
+
+criterion | published_weight_pct | normalised_weight_pct | cumulative_share_pct
+Solar radiation | 20.86 | 20.85 | 20.9
+Distance to host communities | 11.36 | 11.36 | 32.2
+Distance to river | 11.36 | 11.36 | 43.6
+Distance to roads | 11.36 | 11.36 | 54.9
+Wind speed | 11.36 | 11.36 | 66.3
+Elevation | 11.09 | 11.09 | 77.4
+Altitude | 7.01 | 7.01 | 84.4
+Rainfall | 4.03 | 4.03 | 88.4
+Soil type | 3.95 | 3.95 | 92.4
+Water quality | 3.85 | 3.85 | 96.2
+Land use / land cover | 3.8 | 3.8 | 100.0
+
+== 03_weighted_suitability.sql ==
+-- Weighted-sum suitability score per dam (published weights normalised).
+SELECT
+    cs.site,
+    ROUND(SUM(c.published_weight_pct * cs.score)
+          / (SELECT SUM(published_weight_pct) FROM criteria), 4)
+        AS suitability_score
+FROM criterion_scores cs
+JOIN criteria c ON c.criterion = cs.criterion
+GROUP BY cs.site
+ORDER BY suitability_score DESC;
+
+site | suitability_score
+Okinni | 0.6776
+Aiba | 0.6526
+
+== 04_contribution_gap.sql ==
+-- Which criteria drive the Okinni-minus-Aiba gap, largest first.
+SELECT
+    c.criterion,
+    c.published_weight_pct,
+    a.score AS aiba_score,
+    o.score AS okinni_score,
+    ROUND(c.published_weight_pct * (o.score - a.score)
+          / (SELECT SUM(published_weight_pct) FROM criteria), 4)
+        AS contribution_to_gap
+FROM criteria c
+JOIN criterion_scores a
+  ON a.criterion = c.criterion AND a.site = 'Aiba'
+JOIN criterion_scores o
+  ON o.criterion = c.criterion AND o.site = 'Okinni'
+ORDER BY ABS(contribution_to_gap) DESC;
+
+criterion | published_weight_pct | aiba_score | okinni_score | contribution_to_gap
+Wind speed | 11.36 | 0.5789 | 1.0 | 0.0478
+Water quality | 3.85 | 1.0 | 0.5413 | -0.0177
+Rainfall | 4.03 | 1.0 | 0.8723 | -0.0051
+Altitude | 7.01 | 0.5 | 0.5 | 0.0
+Distance to host communities | 11.36 | 0.5 | 0.5 | 0.0
+Distance to river | 11.36 | 0.5 | 0.5 | 0.0
+Distance to roads | 11.36 | 0.5 | 0.5 | 0.0
+Elevation | 11.09 | 0.5 | 0.5 | 0.0
+Land use / land cover | 3.8 | 0.5 | 0.5 | 0.0
+Soil type | 3.95 | 0.5 | 0.5 | 0.0
+Solar radiation | 20.86 | 1.0 | 1.0 | 0.0
+
+== 05_annual_climate.sql ==
+-- NASA POWER annual climatology at each dam (2001-2025).
+SELECT site, parameter, value
+FROM climate
+WHERE month = 'ANN'
+ORDER BY parameter, site;
+
+site | parameter | value
+Aiba | ALLSKY_SFC_SW_DWN | 4.5845
+Okinni | ALLSKY_SFC_SW_DWN | 4.5845
+Aiba | PRECTOTCORR | 4.7
+Okinni | PRECTOTCORR | 4.1
+Aiba | T2M | 24.95
+Okinni | T2M | 24.98
+Aiba | WS2M | 0.99
+Okinni | WS2M | 1.71
+
+== 06_measured_vs_neutral.sql ==
+-- How much of the model rests on measured site data vs neutral scores?
+SELECT
+    CASE WHEN cs.basis LIKE 'No site-level%' THEN 'neutral (assumed equal)'
+         ELSE 'measured / published' END AS evidence_type,
+    COUNT(DISTINCT cs.criterion) AS criteria,
+    ROUND(SUM(c.published_weight_pct) / 2.0, 2) AS weight_pct_of_model
+FROM criterion_scores cs
+JOIN criteria c ON c.criterion = cs.criterion
+GROUP BY evidence_type;
+
+evidence_type | criteria | weight_pct_of_model
+measured / published | 4 | 40.1
+neutral (assumed equal) | 7 | 59.93

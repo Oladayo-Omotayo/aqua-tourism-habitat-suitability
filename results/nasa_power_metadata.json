@@ -1,0 +1,45 @@
+{
+  "retrieved_utc": "2026-12-19T10:29:33.787254+00:00",
+  "sites": {
+    "Aiba": {
+      "latitude": 7.641666666666667,
+      "longitude": 4.2,
+      "request_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN,WS2M,PRECTOTCORR,T2M&community=RE&longitude=4.2000&latitude=7.6417&format=JSON",
+      "api_header": {
+        "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+        "api": {
+          "version": "v2.10.2",
+          "name": "POWER Climatology API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "LST",
+        "range": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+      }
+    },
+    "Okinni": {
+      "latitude": 7.893055555555555,
+      "longitude": 4.536666666666666,
+      "request_url": "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN,WS2M,PRECTOTCORR,T2M&community=RE&longitude=4.5367&latitude=7.8931&format=JSON",
+      "api_header": {
+        "title": "NASA/POWER Source Native Resolution Climatology Climatologies",
+        "api": {
+          "version": "v2.10.2",
+          "name": "POWER Climatology API"
+        },
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "fill_value": -999.0,
+        "time_standard": "LST",
+        "range": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)"
+      }
+    }
+  }
+}

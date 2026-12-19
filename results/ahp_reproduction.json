@@ -1,0 +1,178 @@
+{
+  "published_weights_pct": [
+    3.8,
+    3.95,
+    11.09,
+    3.85,
+    7.01,
+    4.03,
+    20.86,
+    11.36,
+    11.36,
+    11.36,
+    11.36
+  ],
+  "published_weight_sum_pct": 100.03,
+  "published_consistency_ratio": 0.0575,
+  "criteria": [
+    "Land use / land cover",
+    "Soil type",
+    "Elevation",
+    "Water quality",
+    "Altitude",
+    "Rainfall",
+    "Solar radiation",
+    "Wind speed",
+    "Distance to roads",
+    "Distance to host communities",
+    "Distance to river"
+  ],
+  "as_transcribed": {
+    "label": "as transcribed",
+    "eigenvector": {
+      "weights_pct": [
+        3.961,
+        4.072,
+        11.617,
+        4.051,
+        6.973,
+        4.177,
+        17.23,
+        11.98,
+        11.98,
+        11.98,
+        11.98
+      ],
+      "lambda_max": 10.9262,
+      "consistency_index": -0.0074,
+      "consistency_ratio": -0.0049,
+      "mean_abs_diff_vs_published_pp": 0.664,
+      "max_abs_diff_vs_published_pp": 3.63
+    },
+    "geometric_mean": {
+      "weights_pct": [
+        3.983,
+        4.085,
+        11.563,
+        4.084,
+        7.03,
+        4.188,
+        16.782,
+        12.071,
+        12.071,
+        12.071,
+        12.071
+      ],
+      "lambda_max": 10.9298,
+      "consistency_index": -0.007,
+      "consistency_ratio": -0.0046,
+      "mean_abs_diff_vs_published_pp": 0.739,
+      "max_abs_diff_vs_published_pp": 4.078
+    },
+    "column_normalised": {
+      "weights_pct": [
+        3.979,
+        4.076,
+        11.596,
+        4.064,
+        6.987,
+        4.203,
+        17.112,
+        11.996,
+        11.996,
+        11.996,
+        11.996
+      ],
+      "lambda_max": 10.9271,
+      "consistency_index": -0.0073,
+      "consistency_ratio": -0.0048,
+      "mean_abs_diff_vs_published_pp": 0.683,
+      "max_abs_diff_vs_published_pp": 3.748
+    },
+    "reciprocity": {
+      "max_abs_deviation": 0.753,
+      "worst_pair": [
+        "Elevation",
+        "Solar radiation"
+      ],
+      "values": [
+        0.38,
+        0.65
+      ]
+    }
+  },
+  "reciprocity_corrected": {
+    "label": "solar-vs-elevation set to 2.63 (= 1/0.38)",
+    "eigenvector": {
+      "weights_pct": [
+        3.889,
+        3.985,
+        11.339,
+        3.976,
+        6.834,
+        4.113,
+        18.931,
+        11.733,
+        11.733,
+        11.733,
+        11.733
+      ],
+      "lambda_max": 11.0396,
+      "consistency_index": 0.004,
+      "consistency_ratio": 0.0026,
+      "mean_abs_diff_vs_published_pp": 0.38,
+      "max_abs_diff_vs_published_pp": 1.929
+    },
+    "geometric_mean": {
+      "weights_pct": [
+        3.894,
+        3.994,
+        11.306,
+        3.993,
+        6.874,
+        4.095,
+        18.632,
+        11.803,
+        11.803,
+        11.803,
+        11.803
+      ],
+      "lambda_max": 11.0391,
+      "consistency_index": 0.0039,
+      "consistency_ratio": 0.0026,
+      "mean_abs_diff_vs_published_pp": 0.427,
+      "max_abs_diff_vs_published_pp": 2.228
+    },
+    "column_normalised": {
+      "weights_pct": [
+        3.896,
+        3.993,
+        11.345,
+        3.981,
+        6.842,
+        4.121,
+        18.838,
+        11.746,
+        11.746,
+        11.746,
+        11.746
+      ],
+      "lambda_max": 11.0394,
+      "consistency_index": 0.0039,
+      "consistency_ratio": 0.0026,
+      "mean_abs_diff_vs_published_pp": 0.396,
+      "max_abs_diff_vs_published_pp": 2.022
+    },
+    "reciprocity": {
+      "max_abs_deviation": 0.091,
+      "worst_pair": [
+        "Altitude",
+        "Solar radiation"
+      ],
+      "values": [
+        0.38,
+        2.87
+      ]
+    }
+  }
+}

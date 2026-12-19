@@ -1,0 +1,12 @@
+criterion,published_pct,eigenvector_pct,geometric_mean_pct,column_normalised_pct,eigenvector_corrected_pct
+Land use / land cover,3.8,3.961,3.983,3.979,3.889
+Soil type,3.95,4.072,4.085,4.076,3.985
+Elevation,11.09,11.617,11.563,11.596,11.339
+Water quality,3.85,4.051,4.084,4.064,3.976
+Altitude,7.01,6.973,7.03,6.987,6.834
+Rainfall,4.03,4.177,4.188,4.203,4.113
+Solar radiation,20.86,17.23,16.782,17.112,18.931
+Wind speed,11.36,11.98,12.071,11.996,11.733
+Distance to roads,11.36,11.98,12.071,11.996,11.733
+Distance to host communities,11.36,11.98,12.071,11.996,11.733
+Distance to river,11.36,11.98,12.071,11.996,11.733

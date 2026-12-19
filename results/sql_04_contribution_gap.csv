@@ -1,0 +1,12 @@
+criterion,published_weight_pct,aiba_score,okinni_score,contribution_to_gap
+Wind speed,11.36,0.5789,1.0,0.0478
+Water quality,3.85,1.0,0.5413,-0.0177
+Rainfall,4.03,1.0,0.8723,-0.0051
+Altitude,7.01,0.5,0.5,0.0
+Distance to host communities,11.36,0.5,0.5,0.0
+Distance to river,11.36,0.5,0.5,0.0
+Distance to roads,11.36,0.5,0.5,0.0
+Elevation,11.09,0.5,0.5,0.0
+Land use / land cover,3.8,0.5,0.5,0.0
+Soil type,3.95,0.5,0.5,0.0
+Solar radiation,20.86,1.0,1.0,0.0

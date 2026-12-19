@@ -1,0 +1,25 @@
+criterion,weight_multiplier,aiba,okinni,okinni_minus_aiba,leader
+Solar radiation,0.25,0.5882,0.6179,0.0297,Okinni
+Solar radiation,0.5,0.6122,0.6401,0.0279,Okinni
+Solar radiation,1.0,0.6526,0.6776,0.025,Okinni
+Solar radiation,1.5,0.6854,0.7081,0.0227,Okinni
+Solar radiation,2.0,0.7126,0.7333,0.0207,Okinni
+Solar radiation,3.0,0.7549,0.7725,0.0177,Okinni
+Wind speed,0.25,0.6595,0.6476,-0.0119,Aiba
+Wind speed,0.5,0.6571,0.6582,0.0012,Okinni
+Wind speed,1.0,0.6526,0.6776,0.025,Okinni
+Wind speed,1.5,0.6487,0.695,0.0463,Okinni
+Wind speed,2.0,0.6451,0.7105,0.0654,Okinni
+Wind speed,3.0,0.639,0.7373,0.0983,Okinni
+Water quality,0.25,0.6423,0.6817,0.0394,Okinni
+Water quality,0.5,0.6458,0.6803,0.0345,Okinni
+Water quality,1.0,0.6526,0.6776,0.025,Okinni
+Water quality,1.5,0.6592,0.6751,0.0159,Okinni
+Water quality,2.0,0.6655,0.6726,0.0071,Okinni
+Water quality,3.0,0.6775,0.6679,-0.0096,Aiba
+Rainfall,0.25,0.6418,0.6716,0.0298,Okinni
+Rainfall,0.5,0.6455,0.6736,0.0282,Okinni
+Rainfall,1.0,0.6526,0.6776,0.025,Okinni
+Rainfall,1.5,0.6595,0.6815,0.022,Okinni
+Rainfall,2.0,0.6661,0.6852,0.0191,Okinni
+Rainfall,3.0,0.6785,0.6922,0.0136,Okinni

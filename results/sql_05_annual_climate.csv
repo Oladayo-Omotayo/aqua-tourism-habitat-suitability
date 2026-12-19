@@ -1,0 +1,9 @@
+site,parameter,value
+Aiba,ALLSKY_SFC_SW_DWN,4.5845
+Okinni,ALLSKY_SFC_SW_DWN,4.5845
+Aiba,PRECTOTCORR,4.7
+Okinni,PRECTOTCORR,4.1
+Aiba,T2M,24.95
+Okinni,T2M,24.98
+Aiba,WS2M,0.99
+Okinni,WS2M,1.71

@@ -1,0 +1,71 @@
+{
+  "base_case": {
+    "aiba": 0.6526,
+    "okinni": 0.6776,
+    "okinni_minus_aiba": 0.025,
+    "leader": "Okinni"
+  },
+  "annual_climate": {
+    "Aiba|ALLSKY_SFC_SW_DWN": 4.5845,
+    "Aiba|PRECTOTCORR": 4.7,
+    "Aiba|T2M": 24.95,
+    "Aiba|WS2M": 0.99,
+    "Okinni|ALLSKY_SFC_SW_DWN": 4.5845,
+    "Okinni|PRECTOTCORR": 4.1,
+    "Okinni|T2M": 24.98,
+    "Okinni|WS2M": 1.71
+  },
+  "water_quality_indicators": {
+    "MPA coliform": {
+      "aiba_mean": 10.33,
+      "okinni_mean": 118.33,
+      "aiba_score": 1.0,
+      "okinni_score": 0.0873
+    },
+    "Fungi": {
+      "aiba_mean": 32.0,
+      "okinni_mean": 49.0,
+      "aiba_score": 1.0,
+      "okinni_score": 0.6531
+    },
+    "Yeast": {
+      "aiba_mean": 25.33,
+      "okinni_mean": 28.67,
+      "aiba_score": 1.0,
+      "okinni_score": 0.8835
+    }
+  },
+  "rainfall_direction_flip": {
+    "aiba": 0.6475,
+    "okinni": 0.6828,
+    "leader": "Okinni"
+  },
+  "flip_thresholds_weight_multiplier": {
+    "Solar radiation": null,
+    "Wind speed": 0.477,
+    "Water quality": 2.417,
+    "Rainfall": 5.865
+  },
+  "monte_carlo_dirichlet_concentration_50": {
+    "draws": 20000,
+    "seed": 20251219,
+    "pct_okinni_ahead": 87.0,
+    "diff_median": 0.024,
+    "diff_p5": -0.0119,
+    "diff_p95": 0.0649,
+    "pct_okinni_ahead_by_concentration": {
+      "25": 79.9,
+      "50": 87.0,
+      "100": 94.0
+    }
+  },
+  "neutral_criteria": [
+    "Land use / land cover",
+    "Soil type",
+    "Elevation",
+    "Altitude",
+    "Distance to roads",
+    "Distance to host communities",
+    "Distance to river"
+  ]
+}
